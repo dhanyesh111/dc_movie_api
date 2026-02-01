@@ -1,40 +1,46 @@
-import {Image, imageSchema} from "../core/models/image";
-import { z } from "zod";
-export interface Genre{
-    id: string,
+import e from "express";
+import type {Image} from "../core/models/image.ts";
+import { Document, model,Schema } from "mongoose";
+export interface Genre extends Document{
     imdb_id:string,
     name: string,
     image: Image,
     description: string
-    sub_genres: SubGenre[]
+    sub_genres: string[]
 }
 
-export interface SubGenre{
-    id: string,
-    imdb_id:string,
+interface Category extends Document{
     name: string,
-    image: Image,
-    description: string
+    genre:Genre[]
 }
 
-export const subGenreSchema = z.object({
-    id: z.string(),
-    imdb_id: z.string(),
-    name: z.string(),
-    image: imageSchema,
-    description: z.string()
+const CategoryRecordSchema = new Schema<Category>({
+    name:{type:String, required:true},
+    genre:[{type:Schema.Types.ObjectId, ref:'Genre'}]
 });
 
-export const genreSchema = z.object({
-    id: z.string(),
-    imdb_id: z.string(),
-    name: z.string(),
-    image: imageSchema,
-    description: z.string(),
-    sub_genres: z.array(subGenreSchema)
+export const Category = model<Category>('Category', CategoryRecordSchema);
+
+const genreRecordSchema = new Schema<Genre>({
+  imdb_id: { type: String, required: true, unique: true },
+  name: { type: String, required: true },
+  image: {
+    url: { type: String, required: true },
+    height: { type: Number, required: true },
+    width: { type: Number, required: true },
+  },
+  description: { type: String, required: true },
+  sub_genres: [{
+    type: Schema.Types.ObjectId, ref: 'SubGenre'
+  }],
+}, {
+  timestamps: true,
 });
 
-export type GenreSchema = z.infer<typeof genreSchema>;
-export type SubGenreSchema = z.infer<typeof subGenreSchema>;
+
+
+export const Genre = model<Genre>('Genre', genreRecordSchema);
+export const SubGenre = model<Genre>('SubGenre', genreRecordSchema);
+
 
 

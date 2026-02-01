@@ -6,10 +6,16 @@ export interface Image {
 }
 
 export const imageSchema = z.object({
-  url: z.string(),
-  height: z.number(),
-  width: z.number(),
-
+  url: z.string({
+    error: "URL is required"
+  }),
+  height: z.number({
+    error: "Height is required"
+  }),
+  width: z.number({
+    error: "Width is required"
+  }),
+ 
 });
 
 export type ImageSchema = z.infer<typeof imageSchema>;

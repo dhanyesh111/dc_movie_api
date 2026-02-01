@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { Genre, genreSchema } from "../genre/genre_model";
+import {  createGenreZodSchema } from "../genre/validation_schema.ts";
+import { Genre } from "../genre/genre_model.ts";
 import { Rating,ratingSchema } from "../core/models/rating";
 import { Person, personSchema } from "../person/person_model";
 import { Image,imageSchema } from "../core/models/image";
@@ -16,12 +17,12 @@ export interface Movie {
   full_title: string;
   primary_image: Image;
   runtime_seconds: number;
-  genres: Genre[];
+  genres: String[];
   rating: Rating;
   plot: string;
   genre: Genre;
   director: Person;
-  actors: Person[];
+  actors: string[];
   creators: Credit[];
   release_date: Date;
   images: Image[];
@@ -39,7 +40,7 @@ export const movieSchema = z.object({
   images: imageSchema.array(),
   plot: z.string(),
   slug: z.string(),
-  genre: genreSchema,
+  genre: createGenreZodSchema,
   rating: ratingSchema,
   actors: personSchema.array(),
   director: personSchema.array(),
