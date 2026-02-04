@@ -5,8 +5,9 @@ export interface Genre extends Document{
     imdb_id:string,
     name: string,
     image: Image,
-    description: string
-    sub_genres: string[]
+    description: string,
+    similar_genres: string[],
+    is_sub_genre?: boolean
 }
 
 interface Category extends Document{
@@ -30,9 +31,10 @@ const genreRecordSchema = new Schema<Genre>({
     width: { type: Number, required: true },
   },
   description: { type: String, required: true },
-  sub_genres: [{
-    type: Schema.Types.ObjectId, ref: 'SubGenre'
+  similar_genres: [{
+    type: Schema.Types.ObjectId, ref: 'Genre'
   }],
+    is_sub_genre: { type: Boolean, default: false }
 }, {
   timestamps: true,
 });
@@ -40,7 +42,8 @@ const genreRecordSchema = new Schema<Genre>({
 
 
 export const Genre = model<Genre>('Genre', genreRecordSchema);
-export const SubGenre = model<Genre>('SubGenre', genreRecordSchema);
 
 
 
+
+ 

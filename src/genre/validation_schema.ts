@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { imageSchema } from "../core/models/image.ts"; 
+import { is } from "zod/locales";
 
 export const subGenreSchema = z.object({
 
@@ -27,9 +28,11 @@ body: z.object({
     description: z.string({
       error: "Description is required",
     }),
-    sub_genres: z.array(subGenreSchema, {
-      error: "Sub genres are required",
+    similar_genres: z.array(subGenreSchema, {
+      error: "Similar genres are required",
     }).optional(),
+    is_subGenre: z.boolean().optional(),
+
 })
 });
 
@@ -38,7 +41,7 @@ body: z.object({
     name: z.string({
       error: "Category name is required",
     }),
-    enre: z.array(createGenreZodSchema.shape.body, {
+    genre: z.array(createGenreZodSchema.shape.body, {
       error: "Genres are required",
     }),  
 })
